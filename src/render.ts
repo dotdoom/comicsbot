@@ -1,3 +1,4 @@
+import * as fs from 'fs';
 import {randomUUID} from 'crypto';
 import * as mkdirp from 'mkdirp';
 import * as path from 'path';
@@ -74,14 +75,29 @@ export class Renderer {
   public inRender = false;
 
   constructor(
-    renderOptionsFile: string,
+    renderScriptPath: string,
     browser: puppeteer.Browser | null,
     baseDirectory: string,
   ) {
-    this.renderOptionsFile = renderOptionsFile;
     this.browser = browser;
     this.baseDirectory = baseDirectory;
+    this.renderOptionsFile = this.seedRenderOptions(renderScriptPath);
   }
+
+  // The render script is meant to be live-editable while the bot runs, so
+  // deployments point at a writable path. Seed it from the bundled default
+  // when it does not exist yet.
+  private seedRenderOptions = (renderScriptPath: string): string => {
+    const target = path.resolve(renderScriptPath);
+    if (fs.existsSync(target)) {
+      return target;
+    }
+    const bundled = require.resolve('../../config/render.js');
+    mkdirp.sync(path.dirname(target));
+    fs.copyFileSync(bundled, target);
+    console.log(`Seeded render script to ${target}`);
+    return target;
+  };
 
   version = async (): Promise<string> =>
     (await this.browser?.version()) || '[Rendering disabled]';

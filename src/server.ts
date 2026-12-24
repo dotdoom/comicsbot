@@ -26,11 +26,14 @@ interface Config {
   render: {
     baseDirectory: string;
     cacheDirectory?: string;
+    renderScript: string;
   };
 }
 
 (async () => {
-  const config: Config = require('../../config/config.json');
+  const config: Config = require(
+    process.env.COMICSBOT_CONFIG ?? '../../config/config.json',
+  );
   const baseUrl = new URL(config.doku.baseUrl);
 
   console.log('Starting browser...');
@@ -106,7 +109,7 @@ interface Config {
   }
 
   const render = new Renderer(
-    '../../config/render.js',
+    config.render.renderScript,
     browser,
     config.render.baseDirectory,
   );

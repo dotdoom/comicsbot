@@ -11,3 +11,6 @@ node_modules
 
 # direnv cache
 /.direnv
+
+# nix build default output
+/result

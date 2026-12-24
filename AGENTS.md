@@ -21,6 +21,7 @@ don't fight it, just use the shell's chromium.
 | Install deps + download Chrome | `npm ci` (Chrome binary lands in `.cache/puppeteer/`) |
 | Compile TypeScript | `npm run compile` (or `npm run build`) → `build/` |
 | Run server | `npm run start` (= `node build/src/server.js`) |
+| Build Nix package | `nix build .#comicsbot` → `bin/comicsbot` (needs `COMICSBOT_CONFIG` and `CHROME_EXECUTABLE_PATH`) |
 | Lint + format check | `npm run check` (gts) |
 | Lint + autofix | `npm run fix` (gts) |
 
@@ -65,10 +66,18 @@ catalog as JSON into a DokuWiki page (`app.cachePage` in config) wrapped in
 
 ### Non-obvious behaviors
 
+- **Config location is overridable via the `COMICSBOT_CONFIG` env var**
+  (production points it at a sops-decrypted file under `/run/secrets`; dev
+  just uses `config/config.json` in the checkout).
+- **`render.renderScript` (required config) is a writable path**, seeded at
+  startup from the bundled `config/render.js` if absent. On the server it
+  lives in the web-editable area, so crop rules can be tweaked at runtime
+  without rebuilding; the store copy only serves as the factory default.
 - **Relative config paths are load-bearing.** `server.ts` requires
   `'../../config/config.json'` and `Renderer` requires `'../../config/render.js'`
-  relative to the *compiled* file in `build/src/`, so the app only works when
-  run as `node build/src/server.js` with this repo layout.
+  relative to the *compiled* file, so the app only works when run as
+  `node build/src/server.js` (dev) or the packaged `bin/comicsbot` wrapper,
+  both with this layout.
 - **`config/render.js` executes in the page**, not in Node. Its `findRect` must
   return an object with x/y/width/height (DOMRect). It is `require`-cache-busted
   before every render, so edits take effect without restart.

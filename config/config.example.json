@@ -15,6 +15,7 @@
   },
   "render": {
     "baseDirectory": "/var/www/comicslate.org/data/media/u",
-    "cacheDirectory": "/tmp/comicsbot"
+    "cacheDirectory": "/tmp/comicsbot",
+    "renderScript": "/var/www/.htsecure/comicsbot/render.js"
   }
 }

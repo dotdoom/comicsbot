@@ -12,13 +12,18 @@
       nixpkgs.lib.genAttrs systems (system:
         f (import nixpkgs {
           inherit system;
-          overlays = [
-            (final: prev: {
-              nodejs = prev.nodejs_24;
-            })
-          ];
+          overlays = [self.overlays.default];
         }));
   in {
+    overlays.default = final: prev: {
+      comicsbot = final.callPackage ./package.nix {};
+    };
+
+    packages = forAllSystems (pkgs: {
+      default = pkgs.comicsbot;
+      comicsbot = pkgs.comicsbot;
+    });
+
     devShells = forAllSystems (pkgs: {
       default = pkgs.mkShell {
         packages = with pkgs; [
