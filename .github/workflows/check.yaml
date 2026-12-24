@@ -1,0 +1,26 @@
+name: Nix Flake Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install Nix
+        uses: cachix/install-nix-action@v26
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Run nix flake check
+        run: nix flake check
+      - name: Build and lint
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: true
+        run: |
+          nix develop --command npm ci
+          nix develop --command npm run compile
+          nix develop --command npm run check

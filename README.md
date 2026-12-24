@@ -11,7 +11,7 @@ of pages.
 
 1. Copy `config/config.example.json` to `config/config.json` and edit it
 
-2. `nvm use`
+2. `nix develop`
 
 3. `npm ci`
 
