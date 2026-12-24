@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import * as puppeteer from 'puppeteer';
 import {URL} from 'url';
 import * as xmlrpc from 'xmlrpc';
@@ -31,8 +33,13 @@ interface Config {
 }
 
 (async () => {
-  const config: Config = require(
-    process.env.COMICSBOT_CONFIG ?? '../../config/config.json',
+  const config: Config = JSON.parse(
+    fs
+      .readFileSync(
+        process.env.COMICSBOT_CONFIG ??
+          path.join(__dirname, '../../config/config.json'),
+      )
+      .toString(),
   );
   const baseUrl = new URL(config.doku.baseUrl);
 
