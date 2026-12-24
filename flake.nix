@@ -28,7 +28,14 @@
           gnumake
           gcc
           git
+          # Chromium instead of the Chrome that Puppeteer downloads: Nix
+          # unpacked binaries need patched dynamic linkers they do not get in a
+          # shell. The server honors CHROME_EXECUTABLE_PATH, same as
+          # production.
+          chromium
         ];
+
+        CHROME_EXECUTABLE_PATH = nixpkgs.lib.getExe pkgs.chromium;
       };
     });
   };

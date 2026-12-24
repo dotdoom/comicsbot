@@ -10,7 +10,11 @@ serves a small JSON + image HTTP API used by the comicslate.org clients
 
 Requires Node 24 (`engines` in `package.json`). Dev environment comes from
 `flake.nix`: run `nix develop` first (provides Node 24 plus a C/C++ toolchain
-that native npm deps like `sharp` need to compile).
+that native npm deps like `sharp` need to compile). The shell also sets
+`CHROME_EXECUTABLE_PATH` to nixpkgs `chromium`, exactly like production does —
+the Chrome Puppeteer downloads into `.cache/` cannot start on NixOS (its
+unpatched ELF interpreter `/lib64/ld-linux-x86-64.so.2` does not exist), so
+don't fight it, just use the shell's chromium.
 
 | Task | Command |
 | --- | --- |
