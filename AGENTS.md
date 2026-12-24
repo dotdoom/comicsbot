@@ -21,7 +21,7 @@ don't fight it, just use the shell's chromium.
 | Install deps + download Chrome | `npm ci` (Chrome binary lands in `.cache/puppeteer/`) |
 | Compile TypeScript | `npm run compile` (or `npm run build`) → `build/` |
 | Run server | `npm run start` (= `node build/src/server.js`) |
-| Build Nix package | `nix build .#comicsbot` → `bin/comicsbot` (needs `COMICSBOT_CONFIG` and `CHROME_EXECUTABLE_PATH`) |
+| Build Nix package | `nix build .` → `bin/comicsbot` (needs `COMICSBOT_CONFIG` and `CHROME_EXECUTABLE_PATH`) |
 | Lint + format check | `npm run check` (gts) |
 | Lint + autofix | `npm run fix` (gts) |
 
